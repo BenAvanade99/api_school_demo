@@ -1,0 +1,15 @@
+{
+	"servers": {
+		"mssql": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"mssql-mcp-node"
+			],
+			"env": {
+				"MSSQL_CONNECTION_STRING": "Server=localhost,1433;Database=SicosOrganizzazioni;User Id=dev_user;Password=<password-reale>;Encrypt=true;TrustServerCertificate=true"
+			}
+		}
+	}
+}
