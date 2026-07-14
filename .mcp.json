@@ -1,0 +1,18 @@
+{
+  "servers": {
+    "mssql": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "mssql-mcp-node"],
+      "env": {
+        "MSSQL_SERVER": "localhost\\SQLEXPRESS",
+        "MSSQL_PORT": "1433",
+        "MSSQL_USER": "sa",
+        "MSSQL_PASSWORD": "Aa12345678!",
+        "MSSQL_DATABASE": "school_demo",
+        "MSSQL_ENCRYPT": "true",
+        "MSSQL_TRUST_SERVER_CERTIFICATE": "true"
+      }
+    }
+  }
+}
