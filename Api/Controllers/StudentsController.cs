@@ -33,4 +33,35 @@ public class StudentsController : ControllerBase
 
         return student;
     }
+
+    // POST: api/students
+    [HttpPost]
+    public async Task<ActionResult<Student>> CreateStudent(CreateStudentRequest request)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        if (request.Email is not null)
+        {
+            var existingStudent = await _context.Students
+                .AsNoTracking()
+                .AnyAsync(s => s.Email == request.Email);
+
+            if (existingStudent)
+                return Conflict("A student with the same email already exists.");
+        }
+
+        var student = new Student
+        {
+            FirstName = request.FirstName,
+            LastName = request.LastName,
+            Email = request.Email,
+            BirthDate = request.BirthDate
+        };
+
+        _context.Students.Add(student);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetStudent), new { id = student.Id }, student);
+    }
 }
