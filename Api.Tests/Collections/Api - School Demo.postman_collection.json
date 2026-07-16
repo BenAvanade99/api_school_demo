@@ -1,0 +1,155 @@
+{
+  "info": {
+    "_postman_id": "4883233b-e557-4d5c-b493-03284d85e4f6",
+    "name": "Api - School Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51669411",
+    "_collection_link": "https://go.postman.co/collection/51669411-4883233b-e557-4d5c-b493-03284d85e4f6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "Students",
+          "item": [
+            {
+              "name": "/api/Students",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/plain"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Students",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Students"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "text/plain"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Students",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Students"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"firstName\": \"string\",\n    \"lastName\": \"string\",\n    \"id\": 4668,\n    \"email\": \"string\",\n    \"birthDate\": \"1954-04-26T10:13:45.680Z\",\n    \"enrollmentDate\": \"1955-07-06T06:53:31.413Z\"\n  },\n  {\n    \"firstName\": \"string\",\n    \"lastName\": \"string\",\n    \"id\": 3659,\n    \"email\": \"string\",\n    \"birthDate\": \"2014-07-29T17:14:55.632Z\",\n    \"enrollmentDate\": \"2014-11-14T07:26:32.206Z\"\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "/api/Students/:id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "text/plain"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Students/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Students",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "text/plain"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Students/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Students",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "4580"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"id\": 3465,\n  \"email\": \"string\",\n  \"birthDate\": \"2017-01-28T07:52:00.274Z\",\n  \"enrollmentDate\": \"1999-06-25T10:35:21.027Z\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "/"
+    }
+  ]
+}
